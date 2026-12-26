@@ -166,6 +166,13 @@ func (f *httpFile) Read(p []byte) (n int, err error) {
 	return f.reader.Read(p)
 }
 
+func (f *httpFile) ReadAt(p []byte, off int64) (int, error) {
+	if f.isDir {
+		return 0, io.EOF
+	}
+	return f.reader.ReadAt(p, off)
+}
+
 // Seek seeks to the offset.
 func (f *httpFile) Seek(offset int64, whence int) (ret int64, err error) {
 	return f.reader.Seek(offset, whence)

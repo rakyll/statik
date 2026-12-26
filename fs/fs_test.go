@@ -318,6 +318,30 @@ func TestWalk(t *testing.T) {
 	}
 }
 
+func TestHTTPFile_ReadAt(t *testing.T) {
+	Register(mustZipTree("../testdata/image"))
+	fs, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := fs.Open("/pixel.gif")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	r, ok := f.(io.ReaderAt)
+	if !ok {
+		t.Fatalf("%T does not implement io.ReaderAt", f)
+	}
+	buf := make([]byte, 2)
+	if n, err := r.ReadAt(buf, 1); n != 2 || err != nil || string(buf) != "IF" {
+		t.Fatalf("ReadAt = %d, %v, %q", n, err, buf)
+	}
+	if n, err := f.Read(buf); n != 2 || err != nil || string(buf) != "GI" {
+		t.Fatalf("Read after ReadAt = %d, %v, %q", n, err, buf)
+	}
+}
+
 func TestHTTPFile_Readdir(t *testing.T) {
 	Register(mustZipTree("../testdata/readdir"))
 	fs, err := New()
