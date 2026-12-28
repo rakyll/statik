@@ -58,7 +58,8 @@ Options:
 
 -ns      The namespace where assets will exist, "default" by default.
 -f       Override destination if it already exists, false by default.
--include Wildcard to filter files to include, "*.*" by default.
+-include Comma-separated filename patterns. The default "*.*" matches names
+         containing a dot. Use "*" to include files without extensions too.
 -m       Ignore modification times for deterministic output, false by default.
 -Z       Do not use compression, false by default.
 
