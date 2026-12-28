@@ -18,9 +18,13 @@ The command below will walk on the public path and generate a package called `st
 
     $ statik -src=/path/to/your/project/public
 
-The command below will filter only files on listed extensions.
+The default `-include` pattern is `*.*`, so the archive omits names without a dot, such as `LICENSE`. Use `*` to include these files so that `fs.Walk` can find them. Files whose names start with a dot are still skipped.
 
-    $ statik -include=*.jpg,*.txt,*.html,*.css,*.js
+    $ statik -include='*'
+
+To include files whose names start with `LICENSE` or end in `.txt`, separate the patterns with a comma.
+
+    $ statik -include='LICENSE*,*.txt'
 
 In your program, all your need to do is to import the generated package, initialize a new statik file system and serve.
 
